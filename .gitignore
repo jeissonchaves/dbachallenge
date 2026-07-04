@@ -216,3 +216,58 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ── PDF de la prueba técnica ──────────────────────────────────────
+00124052025_DATABASE_ADMINISTRATOR_V1.pdf
+
+# ── Secrets & Credenciales ────────────────────────────────────────
+.env
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+server.crt
+server.key
+ca.crt
+ssl/certs/
+
+# ── Terraform ─────────────────────────────────────────────────────
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/terraform.tfvars
+terraform/*.tfplan
+terraform/tfplan
+**/.terraform/
+
+# ── pgBackRest / Backups locales ─────────────────────────────────
+*.dump
+*.backup
+*.sql.gz
+*.tar.gz
+pgbackrest/log/
+
+# ── Logs ──────────────────────────────────────────────────────────
+logs/
+*.log
+log/
+
+# ── pgBadger output ───────────────────────────────────────────────
+04-monitoring/pgbadger/output/
+*.html
+!docs/**/*.html
+
+# ── PMM Docker data ───────────────────────────────────────────────
+04-monitoring/pmm/data/
+
+# ── Python venv ───────────────────────────────────────────────────
+05-automation/python/.venv/
+05-automation/python/venv/
+
+# ── IDEs ──────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo

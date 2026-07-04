@@ -1,0 +1,25 @@
+version: '3.3'
+
+services:
+  pmm-server:
+    image: percona/pmm-server:2
+    container_name: pmm-server
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - pmm-data:/srv
+    restart: unless-stopped
+
+  pmm-tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: pmm-tunnel
+    # Direct container-to-container routing over the default docker network
+    command: tunnel --url https://pmm-server:443 --no-tls-verify
+    restart: unless-stopped
+    depends_on:
+      - pmm-server
+
+volumes:
+  pmm-data:
+    driver: local
